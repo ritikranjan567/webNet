@@ -19,10 +19,16 @@ add_library(webNet
 FetchContent_Declare(llhttp
   URL "https://github.com/nodejs/llhttp/archive/refs/tags/release/v8.1.0.tar.gz")
 
+set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "")
+set(BUILD_STATIC_LIBS ON CACHE INTERNAL "")
+
 FetchContent_MakeAvailable(llhttp)
+
 
 if (WIN32)
     target_link_libraries(webNet PRIVATE llhttp_static ws2_32)
+else()
+    target_link_libraries(webNet PRIVATE llhttp_static)
 endif()
 
 target_compile_options(webNet PRIVATE

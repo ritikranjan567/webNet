@@ -1,0 +1,5 @@
+if (WIN32)
+	target_sources(webNet PRIVATE WinSafeSocket.cpp)
+else()
+	target_sources(webNet PRIVATE LinuxSafeSocket.cpp)
+endif()

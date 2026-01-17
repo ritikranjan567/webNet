@@ -12,9 +12,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Disable compiler-specific extensions (keeps your code portable)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(webNet
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/safeSocket/WinSafeSocket.cpp
-)
+add_library(webNet)
+
+add_subdirectory(src/dispatch)
+add_subdirectory(src/safeSocket)
 
 FetchContent_Declare(llhttp
   URL "https://github.com/nodejs/llhttp/archive/refs/tags/release/v8.1.0.tar.gz")
@@ -38,7 +39,7 @@ target_compile_options(webNet PRIVATE
 
 target_include_directories(webNet PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-add_executable(example example/main.cpp)
+add_executable(example example/main.cpp "src/dispatch/RequestParser.cpp")
 
 target_link_libraries(example PRIVATE webNet)
 

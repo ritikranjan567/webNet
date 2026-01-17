@@ -138,6 +138,7 @@ void WinSafeSocket::closeClientSocket()
 
 void WinSafeSocket::shutdownClientSocket() {
 	iResult = shutdown(clientSocket, SD_SEND);
+	closeClientSocket();
 	if (iResult == SOCKET_ERROR) {
 		throw std::system_error(WSAGetLastError(), std::system_category(), "Unable to shutdown current client socket");
 	}
